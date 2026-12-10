@@ -1,0 +1,18 @@
+CACHE MANIFEST
+# 59924685fc9f2e9d4e5cba256e7956707e4848d891853cfcbfe469b375acc4fe
+CACHE:
+index.html
+style.css
+core.js
+app.js
+details.js
+catalog.js
+compatibility.js
+logo.png
+legacy-cache.js
+offline.html
+test.html
+trial.js
+NETWORK:
+*
+

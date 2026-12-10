@@ -1,0 +1,18 @@
+window.SADA_DETAILS={
+GamerHack:{ar:'المضيف الافتراضي السابق: يوجّه إصدار PS4 إلى سلسلة التشغيل وحزمة GoldHEN المناسبة وفق المصدر.',en:'Existing default PS4 host: routes firmware to its upstream chain and bundled GoldHEN.',needsAr:'توافق المضيف وإصدار GoldHEN مع النظام؛ لا يُستبدل ملف HEN منفردًا.',needsEn:'Compatible host and bundled HEN; do not swap individual payloads.'},
+WebKitty:{ar:'مضيف PS4 يجمع عدة سلاسل تشغيل، مع اختيار HEN وGoldHEN وتخزين مخصص للإصدار.',en:'PS4 host with multiple chains, HEN/GoldHEN selection and firmware-specific caching.',needsAr:'راجع جدول سلسلة التشغيل ونسخة الأداة المختارة؛ لا نؤكد خيار nexHEN من README وحده.',needsEn:'Check the chain and selected HEN. The README alone does not confirm a nexHEN option.'},
+GoldHEN:{ar:'أداة HEN لأجهزة PS4 تتضمن خدمات وإضافات وأدوات مراقبة؛ ليست ثغرة متصفح.',en:'PS4 HEN with services, plugins and monitoring; not a browser exploit.',needsAr:'استغلال متوافق وحمولة مناسبة لإصدار النظام.',needsEn:'A compatible exploit and matching firmware payload.'},
+nexHEN:{ar:'أداة HEN لأجهزة PS4 وPS5، تتضمن صندوق أدوات وإضافات ومراقبة النظام.',en:'PS4/PS5 HEN with a toolbox, plugins and system monitoring.',needsAr:'استغلال نواة مناسب وkstuff للوظائف المعتمدة عليه؛ دعم HEN لا يثبت اكتمال السلسلة.',needsEn:'A suitable kernel exploit and kstuff for dependent features; HEN support alone is insufficient.'},
+etaHEN:{ar:'أداة HEN لأجهزة PS5، مع أدوات وإضافات وتكامل Homebrew.',en:'PS5 HEN with tools, plugins and homebrew integration.',needsAr:'سلسلة تشغيل وELF Loader ونسخة kstuff متوافقة عند الحاجة؛ تحقق مستقل لكل موديل.',needsEn:'A compatible chain, ELF loader and kstuff where needed; validate each hardware model.'},
+'Afterglow Web':{ar:'استغلال نواة PS4 بواجهة ويب؛ يذكر المصدر إصدارات محددة واختبارات أجراها المطور.',en:'PS4 kernel exploit with a web interface; upstream lists specific firmware and author tests.',needsAr:'ابدأ بصفحة المصدر؛ لا تُخلط الحمولات المعدّلة مع إصدارات أخرى.',needsEn:'Use the upstream entry page; do not mix patched payload versions.'},
+Relapse:{ar:'سلسلة استغلال PS5؛ توفر المحمّل لا يثبت توافق HEN أو Homebrew.',en:'PS5 exploit chain; loader availability does not certify HEN or homebrew compatibility.',needsAr:'المصدر يذكر احتمال تعطل المتصفح أو النواة. يلزم تحقق من الحمولة والموديل.',needsEn:'Upstream documents browser stalls and kernel panic; validate payload and model.'},
+SlopKit:{ar:'مشروع استغلال متصفح؛ توافق الفروع المختلفة يحتاج مراجعة مستقلة.',en:'Browser exploitation project; forks require independent compatibility review.'},
+Wobkot:{ar:'مشروع يدخل ضمن سلاسل متصفح؛ لا يُعامل كأداة HEN.',en:'A browser-chain project; it is not a HEN payload.'},
+kstuff:{ar:'ترقيعات نواة PS5 تستخدمها أدوات أخرى؛ ليست مضيفًا أو بديلًا مستقلًا لكل مراحل التشغيل.',en:'PS5 kernel patches used by other tools, not a standalone host or complete chain.'},
+'ELF Loader':{ar:'محمّل ملفات ELF لأجهزة PS5؛ يحتاج بيئة متوافقة مسبقًا.',en:'PS5 ELF payload loader; requires a compatible execution environment.'},
+Itemzflow:{ar:'واجهة Homebrew وإدارة محتوى الجهاز؛ يلزم اختيار الحزمة الخاصة بالجهاز.',en:'Homebrew interface and content management; select the console-specific package.'},
+'Apollo Save Tool':{ar:'أداة إدارة ملفات الحفظ ونسخها احتياطيًا؛ هذا المصدر خاص بـ PS4.',en:'Save-data management and backup tool; this source targets PS4.'},
+Lapse:{ar:'استغلال نواة يظهر في عدة مضيفات؛ لا يُستنتج توافقه من اسم المضيف.',en:'Kernel exploit used by several hosts; the host name alone does not establish support.'},
+Netctrl:{ar:'طريقة استغلال نواة ضمن بعض السلاسل؛ تحتاج مطابقة الإصدار والتطبيق المحدد.',en:'A kernel exploit method within certain chains; requires firmware and implementation matching.'}
+};
+
