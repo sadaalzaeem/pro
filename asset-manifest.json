@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "pro-1050-auto-2",
+  "version": "pro-launch-options-3",
   "files": [
     {
       "path": "index.html",
@@ -16,11 +16,11 @@
     },
     {
       "path": "app.js",
-      "sha256": "f5152af06e31039fa662cfd3553687da0287259a3131b94a4d2ac391f4ccdb0f"
+      "sha256": "2e5932da4141cdf85c1db35a4a00fea2de183b1432f95cbe21f7315fd91b0c75"
     },
     {
       "path": "details.js",
-      "sha256": "22e8319b78d7d4e73c653faa062f17e1b8b666e047dc8ca9a1ebfbc047ad3bde"
+      "sha256": "819a5b6e16010b8f5ede5f2454f439870e7ba6ec73a595c3ea57da383d354838"
     },
     {
       "path": "catalog.js",
