@@ -1,0 +1,45 @@
+name: PRO verified build and release checks
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pro-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ArabPixel/WebKitty
+          ref: df37e9510f569dd1ae0923be3226b85a724e9c1c
+          path: upstream-webkitty
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check app.js && node --check nexhen-entry.js
+      - run: node build-pro.mjs upstream-webkitty
+      - run: node test-pro.mjs
+      - run: node check-nexhen.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy PRO
+        id: deployment
+        uses: actions/deploy-pages@v4
