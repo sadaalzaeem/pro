@@ -1,12 +1,15 @@
-name: Publish PRO information page
+name: PRO interface and official news
 on:
   push:
     branches: [main]
     paths:
       - index.html
       - sw.js
+      - build-info.cjs
       - .github/workflows/pro-pages.yml
   workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
 
 permissions: {}
 concurrency:
@@ -23,33 +26,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Validate standalone page and stage only public files
-        shell: bash
-        run: |
-          set -euo pipefail
-          test -f index.html && test ! -L index.html || exit 1
-          test -f sw.js && test ! -L sw.js || exit 1
-          node --check sw.js
-          node <<'NODE'
-          const fs = require('node:fs');
-          const crypto = require('node:crypto');
-          const assert = require('node:assert/strict');
-          const html = fs.readFileSync('index.html','utf8').replace(/\r\n/g,'\n');
-          const scripts = Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/gi));
-          assert.equal(scripts.length, 1);
-          const js = scripts[0][1];
-          new (require('node:vm').Script)(js);
-          const hash = crypto.createHash('sha256').update(js).digest('base64');
-          assert(html.includes("script-src 'sha256-" + hash + "'"));
-          assert(html.includes("connect-src 'none'"));
-          assert(html.includes('BY EISSA SALEH') && html.includes('Device information only'));
-          assert(!/<(?:iframe|embed|object|form|link|script\s)|(?:src|href)="https?:/i.test(html));
-          assert(fs.readFileSync('sw.js','utf8').includes('self.registration.unregister()'));
-          NODE
-          mkdir _public
-          cp index.html sw.js _public/
-          cp index.html _public/offline.html
-          cp index.html _public/test.html
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate interface and check PlayStation public sources
+        run: node build-info.cjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _public
@@ -63,6 +44,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Publish information page
+      - name: Publish information and offline pages
         id: deployment
         uses: actions/deploy-pages@v4
