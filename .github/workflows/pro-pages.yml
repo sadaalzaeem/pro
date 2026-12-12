@@ -1,45 +1,68 @@
-name: PRO verified build and release checks
+name: Publish PRO information page
 on:
   push:
     branches: [main]
+    paths:
+      - index.html
+      - sw.js
+      - .github/workflows/pro-pages.yml
   workflow_dispatch:
-  schedule:
-    - cron: '17 */6 * * *'
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+
+permissions: {}
 concurrency:
   group: pro-pages
   cancel-in-progress: false
+
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
         with:
-          repository: ArabPixel/WebKitty
-          ref: df37e9510f569dd1ae0923be3226b85a724e9c1c
-          path: upstream-webkitty
           persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: node --check app.js && node --check nexhen-entry.js
-      - run: node build-pro.mjs upstream-webkitty
-      - run: node test-pro.mjs
-      - run: node check-nexhen.mjs
+      - name: Validate standalone page and stage only public files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f index.html && test ! -L index.html || exit 1
+          test -f sw.js && test ! -L sw.js || exit 1
+          node --check sw.js
+          node <<'NODE'
+          const fs = require('node:fs');
+          const crypto = require('node:crypto');
+          const assert = require('node:assert/strict');
+          const html = fs.readFileSync('index.html','utf8').replace(/\r\n/g,'\n');
+          const scripts = Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/gi));
+          assert.equal(scripts.length, 1);
+          const js = scripts[0][1];
+          new (require('node:vm').Script)(js);
+          const hash = crypto.createHash('sha256').update(js).digest('base64');
+          assert(html.includes("script-src 'sha256-" + hash + "'"));
+          assert(html.includes("connect-src 'none'"));
+          assert(html.includes('BY EISSA SALEH') && html.includes('Device information only'));
+          assert(!/<(?:iframe|embed|object|form|link|script\s)|(?:src|href)="https?:/i.test(html));
+          assert(fs.readFileSync('sw.js','utf8').includes('self.registration.unregister()'));
+          NODE
+          mkdir _public
+          cp index.html sw.js _public/
+          cp index.html _public/offline.html
+          cp index.html _public/test.html
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: _public
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy PRO
+      - name: Publish information page
         id: deployment
         uses: actions/deploy-pages@v4
