@@ -2,3 +2,80 @@
 .unknown-device{font-size:18px!important;line-height:1.8;max-width:300px}.badge.partial{color:#f2ce81;border-color:#947038}.badge.unknown{color:#b8c5da;border-color:#53637d}.badge.verified{color:#81d4b5;border-color:#408065}.badge.unsupported{color:#ffaaa5;border-color:#a45050}.cards>p{grid-column:1/-1}.card a{display:inline-block;min-height:36px}.launch-panel button{margin-top:12px}button:disabled{opacity:.55;cursor:wait}.card{word-break:normal}.card p{overflow-wrap:anywhere}
 
 .hero h1{margin-bottom:12px}.hero-signature{color:#5a9eff;font-size:18px;line-height:1.5;letter-spacing:3px;text-align:left;margin:0 0 28px}
+
+/* SADA HOST PRO | Compact theme */
+body {
+  color:#f5f9ff;
+  background:#050c19;
+  background:radial-gradient(ellipse 740px 570px at 20% 330px,#0b2d59,transparent),#050c19;
+  line-height:1.6;
+}
+header,main {max-width:1160px;padding:18px 30px}
+header {justify-content:space-between;color:#abc1dc;font-size:15px;min-height:92px;flex-wrap:wrap;gap:14px}
+.brand small {color:#89bfff}
+header .logo {display:block;margin:0}
+#language {border-radius:40px;padding:6px 18px;background:#0e1e36}
+#online {font-size:15px}
+.notice {border:0;background:none;padding:0;text-align:center;color:#afc3df}
+.hero {grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;padding:44px 3%;align-items:center}
+.hero>div,.launch-panel,.card,.offline>* {min-width:0}
+.hero .eyebrow {margin:0 0 8px;font-size:13px}
+.logo {width:105px;height:65px;object-fit:contain}
+.hero h1 {margin:8px 0 0;font:bold 58px/1 Arial,sans-serif;font-size:clamp(38px,5.4vw,68px);letter-spacing:-.055em;white-space:nowrap}
+em,.hero .hero-signature,footer>p:last-child {color:#62afff}
+.hero .hero-signature {font:bold 16px/1.4 Arial,sans-serif;letter-spacing:4px;margin:14px 0 28px}
+[dir=rtl] .hero h1,[dir=rtl] .hero-signature {text-align:right}
+.hero p {font-size:16px;margin:10px 0;color:#c5d7ed}
+.device {align-items:baseline;flex-wrap:wrap;gap:0;margin:20px 0 12px}
+.device>div {min-width:0;margin-bottom:7px}
+.device>div+div {border-inline-start:1px solid #355071;margin-inline-start:23px;padding-inline-start:23px}
+.device strong {font-size:23px;line-height:1.5}
+.device small {font-size:15px;color:#afc3df}
+.launch-panel {padding:12px;background:none;border:0;box-shadow:none}
+.ring {
+  display:flex;align-items:center;justify-content:center;
+  width:236px;height:236px;font:bold 64px/1 Arial,sans-serif;
+  letter-spacing:-3px;direction:ltr;border:6px solid #5ebcff;
+  background:#071427;box-shadow:0 0 55px #167aff25,inset 0 0 50px #1183ff18;
+}
+progress {accent-color:#62afff;border-radius:6px}
+.launch-panel progress {display:block;margin:20px auto 12px;max-width:240px;height:5px}
+button,.button {background:#12223a;border:1px solid #38516e;border-radius:13px;padding:11px 19px}
+button:hover,.button:hover,button[aria-selected=true] {background:#1955ac;border-color:#79baff}
+button:focus,a:focus,summary:focus {outline:3px solid #88ceff;outline-offset:4px}
+nav {gap:10px;padding:16px 0;border-top:1px solid #26334d}
+nav button {font-size:16px;padding:10px 16px}
+h2 {font-size:24px}
+.cards {gap:14px}
+.card,.offline {border:1px solid #2c4464;border-radius:16px;background:#0e1b30;background:linear-gradient(125deg,#122746,#0c192c);padding:22px}
+.card h3 {margin:0 0 12px}
+.card p,.offline p,footer {color:#c5d7ed}
+.offline {align-items:center;margin:32px 0}
+footer {font-size:15px}
+@media(max-width:900px){
+  .hero {padding:30px 0;gap:20px}
+  .ring {width:204px;height:204px;font-size:52px}
+  .device>div+div {padding-inline-start:12px;margin-inline-start:12px}
+  header,main {padding:14px 20px}
+}
+@media(max-width:740px){
+  .hero {display:block;text-align:center;padding:22px 0}
+  .hero h1,[dir=rtl] .hero h1,.hero .hero-signature,[dir=rtl] .hero .hero-signature {text-align:center}
+  .hero h1 {font-size:9vw}
+  .hero .hero-signature {font-size:14px;letter-spacing:3px;margin:9px 0 16px}
+  .device {justify-content:center}
+  .device small {font-size:13px}
+  .device strong {font-size:19px}
+  .ring {width:180px;height:180px;font-size:46px}
+  header {font-size:13px;gap:10px}
+  header .logo {width:88px}
+  .launch-panel {padding:12px 0}
+  button,.button {padding:10px 14px}
+  nav button {flex:1 1 125px}
+  .cards {grid-template-columns:1fr}
+}
+@media(max-width:390px){
+  .device>div+div {padding-inline-start:8px;margin-inline-start:8px}
+  .device strong {font-size:16px}
+  header,main {padding:10px 12px}
+}
