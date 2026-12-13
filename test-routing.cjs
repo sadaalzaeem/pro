@@ -39,9 +39,13 @@ function test(){
  for(const version of ['10.50','12.52','13.04']){
   const page=boot('Mozilla/5.0 (PlayStation 4 '+version+')');
   assert.equal(page.el('version').textContent,version);
+  assert.equal(page.el('timer').textContent,'02:00');
+  assert.equal(page.el('launchWebKitty').hidden,false);
+  assert.equal(page.el('launchWebKitty').href,'webkitty/');
   assert.equal(page.el('launch').href,'https://sadaalzaeem.github.io/sada-host/host/g2all/');
   assert(page.links().includes('webkitty/'));assert(page.links().includes('webkitty/#nexhen'));
   page.advance(119000);assert.equal(page.navigations.length,0);
+  assert.equal(page.el('timer').textContent,'00:01');
   page.advance(1000);assert.deepEqual(page.navigations,['https://sadaalzaeem.github.io/sada-host/host/g2all/']);
   page.advance(5000);assert.equal(page.navigations.length,1,'redirect occurs once');
  }
@@ -51,7 +55,7 @@ function test(){
  assert.equal(paused.navigations.length,0);paused.el('pause').onclick();paused.advance(110000);
  assert.equal(paused.navigations.length,1,'resuming keeps remaining time');
  const manual=boot('PlayStation 4 13.04');
- manual.nodes.find(n=>n.href==='webkitty/').onclick();manual.advance(300000);
+ manual.el('launchWebKitty').onclick();manual.advance(300000);
  assert.equal(manual.navigations.length,0,'manual host selection stops the timer');
  const language=boot('PlayStation 4 10.50');language.el('language').onclick();
  assert(language.el('timerNote').textContent.includes('GamerHack'));assert(language.links().includes('webkitty/'));
@@ -64,6 +68,7 @@ function test(){
  }
  for(const ua of ['Windows NT 10.0','PlayStation 4','PlayStation 4 99.99','PlayStation 5 10.50']){
   const page=boot(ua);assert.equal(page.el('launch').hidden,true);assert(!page.links().includes('webkitty/'));
+  assert.equal(page.el('launchWebKitty').hidden,true);
   page.advance(120000);assert.equal(page.navigations.length,0);assert.equal(page.el('report').hidden,false);
  }
  console.log('PASS: firmware routing, real launch links, 120-second redirect, pause/resume, cancellation, language and PS5/unknown-device handling');
