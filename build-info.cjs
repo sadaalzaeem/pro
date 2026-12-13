@@ -1,16 +1,25 @@
 'use strict';
 const fs=require('node:fs'),crypto=require('node:crypto'),assert=require('node:assert/strict');
 const read=f=>{assert(fs.lstatSync(f).isFile());return fs.readFileSync(f,'utf8').replace(/\r\n/g,'\n')};
-const html=read('index.html'),worker=read('sw.js');
+const sourceHtml=read('index.html'),worker=read('sw.js');
 const digest=(s,enc='hex')=>crypto.createHash('sha256').update(s).digest(enc);
-const scripts=Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/gi));
+const scripts=Array.from(sourceHtml.matchAll(/<script>([\s\S]*?)<\/script>/gi));
 assert.equal(scripts.length,1);
 const js=scripts[0][1];
 new (require('node:vm').Script)(js);
-assert(html.includes("script-src 'sha256-"+digest(js,'base64')+"'"));
+assert(sourceHtml.includes("script-src 'self' 'sha256-"+digest(js,'base64')+"'"));
+const modules=['core.js','compatibility.js','launch.js'];
+const external=Array.from(sourceHtml.matchAll(/<script src="([^"]+)"><\/script>/g),m=>m[1]);
+assert.deepEqual(external,modules);
+// Publish one self-contained page so saved interfaces keep routing offline too.
+let html=sourceHtml.replace(/<script src="[^"]+"><\/script>\n?/g,'');
+html=html.replace('<script>',()=>'<script>'+modules.map(read).join('\n')+'\n');
+const bundled=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+new (require('node:vm').Script)(bundled);
+html=html.replace(/script-src 'self' 'sha256-[^']+'/,"script-src 'sha256-"+digest(bundled,'base64')+"'");
 assert(html.includes("connect-src 'self'")&&html.includes("worker-src 'self'"));
 assert(html.includes('BY EISSA SALEH')&&html.includes('id="hub"'));
-assert(!/<(?:iframe|embed|object|form|link|script\s)|(?:src|href)="https?:/i.test(html));
+assert(!/<(?:iframe|embed|object|form|link|script\s)/i.test(html));
 assert(worker.includes('X-PRO-Digest')&&!worker.includes('importScripts'));
 new (require('node:vm').Script)(worker);
 const blog='https://blog.playstation.com/';
@@ -69,3 +78,4 @@ async function main(){
  write('interface.appcache','CACHE MANIFEST\n# '+digest(old)+'\nCACHE:\noffline.html\nNETWORK:\n*\n');
 }
 main().catch(e=>{console.error(e);process.exitCode=1});
+

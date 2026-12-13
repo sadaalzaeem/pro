@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-vnxbIiiCWIgXkK9KqXpHl1B40XLpH6ulyORF37yN9f8='; base-uri 'none'; form-action 'none'; connect-src 'self'; worker-src 'self'; child-src 'self'; object-src 'none'"><meta id="snapshot" content="%7B%7D"><title>SADA HOST PRO – PS4 &amp; PS5</title>
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'self' 'sha256-B8eLbMljji8zMH9+V/NHtDeMpHjjgb2FasFCDLgmn6M='; base-uri 'none'; form-action 'none'; connect-src 'self'; worker-src 'self'; child-src 'self'; object-src 'none'"><meta id="snapshot" content="%7B%7D"><title>SADA HOST PRO – PS4 &amp; PS5</title>
 <style>:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#080d19;color:#ecf2ff;font:18px/1.8 Tahoma,Arial,sans-serif}header,main{max-width:1320px;margin:auto;padding:24px 40px}header{display:flex;align-items:center;gap:24px;border-bottom:1px solid #26334d}.brand{margin-inline-end:auto;color:#fff;text-decoration:none;font-weight:bold}.brand small{display:block;font-size:14px;letter-spacing:2px}.notice{border-inline-start:3px solid #e2b55e;padding:12px 20px;background:#18202f;color:#e7c890;font-size:15px}.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:64px;align-items:center;padding:48px 0}.eyebrow{color:#87b7ff;letter-spacing:3px;font-size:14px}.logo{width:210px;height:110px;object-fit:contain;border-radius:8px}h1{font-size:clamp(36px,5vw,64px);line-height:1.1;direction:ltr;text-align:start;letter-spacing:-2px}em{font-style:normal;color:#5a9eff}h2{font-size:26px}.muted,small{color:#a9b7cf}.device{display:flex;gap:56px}.device strong,.device small{display:block}.device strong{font-size:32px}.launch-panel{background:linear-gradient(140deg,#182d50,#10182b);border:1px solid #334d73;padding:32px;border-radius:24px;text-align:center}.ring{width:122px;height:122px;border:5px solid #467bc4;border-radius:50%;margin:auto;font-size:56px;line-height:112px}progress{width:100%;height:8px;accent-color:#589eff}button,.button{background:#172942;color:#eaf2ff;border:1px solid #3b5278;border-radius:9px;padding:13px 22px;font:inherit;cursor:pointer;display:inline-block;text-decoration:none}button:hover,.button:hover,button[aria-selected=true]{background:#255baa}a{color:#94c2ff}button:focus,a:focus{outline:3px solid #f5cf7b;outline-offset:4px}nav{display:flex;flex-wrap:wrap;gap:10px;border-bottom:1px solid #26334d;padding-bottom:24px}.section-title{display:flex;justify-content:space-between;align-items:center}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:#111c2d;border:1px solid #293a54;padding:24px;border-radius:14px;overflow-wrap:anywhere}.card h3{font-size:24px;margin:8px 0}.card p{font-size:16px}.badge{font-size:14px;border:1px solid #53637d;border-radius:30px;padding:4px 12px;display:inline-block;color:#b8c5da}.offline{margin:48px 0;padding:28px;border:1px solid #293a54;border-radius:14px;display:grid;grid-template-columns:1fr auto;gap:20px}.offline .muted{grid-column:1/-1}footer{border-top:1px solid #26334d;padding:24px 0;font-size:15px}footer>p:last-child{letter-spacing:4px;text-align:center;margin-top:40px;font-size:14px}[hidden]{display:none!important}@media(max-width:900px){header,main{padding:20px}.hero{grid-template-columns:1fr;gap:24px}.cards{grid-template-columns:1fr 1fr}.offline{grid-template-columns:1fr}}@media(max-width:560px){.cards{grid-template-columns:1fr}.device{gap:20px}header{flex-wrap:wrap}}
 .unknown-device{font-size:18px!important;line-height:1.8;max-width:300px}.badge.partial{color:#f2ce81;border-color:#947038}.badge.unknown{color:#b8c5da;border-color:#53637d}.badge.verified{color:#81d4b5;border-color:#408065}.badge.unsupported{color:#ffaaa5;border-color:#a45050}.cards>p{grid-column:1/-1}.card a{display:inline-block;min-height:36px}.launch-panel button{margin-top:12px}button:disabled{opacity:.55;cursor:wait}.card{word-break:normal}.card p{overflow-wrap:anywhere}
 
@@ -29,7 +29,8 @@
 <p id="timerNote"></p>
 <button id="pause">إيقاف مؤقت</button>
 <button id="cancel" data-en="Cancel countdown">إلغاء العدّ</button>
-<p class="muted" data-en="This timer opens device information only.">يفتح العدّاد معلومات الجهاز فقط.</p>
+<a id="launch" class="button" hidden data-en="Launch GamerHack now">دخول GamerHack مباشرة</a>
+<p id="hostNote" class="muted"></p>
 </aside>
 </section>
 <p class="tests"><button id="tools" aria-controls="report" aria-expanded="false" data-en="Test this device">اختبار الجهاز الفعلي</button>
@@ -62,16 +63,21 @@
 </section>
 <footer>
 <h2 data-en="Project and credits">المشروع وحقوق المطورين</h2>
-<p data-en="An independent device guide. Project names and trademarks belong to their respective owners. No system updates are installed.">دليل مستقل لأجهزة البلايستيشن. حقوق المشاريع والعلامات تعود لأصحابها. لا تُثبّت الصفحة أي تحديث على جهازك.</p>
+<p data-en="An independent PlayStation host. Project names and trademarks belong to their owners. No system software updates are installed.">مضيف مستقل لأجهزة البلايستيشن. حقوق المشاريع والعلامات تعود لأصحابها. لا تُثبّت الصفحة أي تحديث لنظام جهازك.</p>
 <p dir="ltr">GamerHack · WebKitty · GoldHEN · nexHEN · etaHEN</p>
+<p><a href="https://github.com/ArabPixel/WebKitty">WebKitty — ArabPixel</a> · <a href="https://github.com/GamerHack/GamerHack.github.io">GamerHack</a> · <a href="https://github.com/sadaalzaeem/pro">PRO source and build</a></p>
 <a href="#home" data-en="Back to top">العودة إلى أعلى الصفحة</a>
 <p>BY EISSA SALEH</p>
 </footer>
 </main>
+<script src="core.js"></script>
+<script src="compatibility.js"></script>
+<script src="launch.js"></script>
 <script>
 (function(){
 'use strict';
 var en=false, left=120, running=true, until=Date.now()+120000, cancelled=false;
+var host=window.SadaLaunch.options(navigator.userAgent);
 function el(id){return document.getElementById(id)}
 function msg(ar,eng){return en?eng:ar}
 function inspect(){
@@ -88,11 +94,16 @@ function inspect(){
 function draw(){
  el('timer').textContent=cancelled?'—':String(left);
  el('progress').value=cancelled?0:120-left;
- el('timerNote').textContent=cancelled?msg('تم إلغاء العدّ','Countdown cancelled'):!left?msg('اكتمل العدّ','Countdown complete'):running?msg('عرض التشخيص خلال '+left+' ثانية','Diagnostics in '+left+' seconds'):msg('العدّ متوقف مؤقتًا','Countdown paused');
+ el('timerNote').textContent=cancelled?msg('تم إلغاء العدّ','Countdown cancelled'):!left?msg('اكتمل العدّ','Countdown complete'):running?(host.automatic?msg('فتح GamerHack خلال '+left+' ثانية','GamerHack in '+left+' seconds'):msg('عرض التشخيص خلال '+left+' ثانية','Diagnostics in '+left+' seconds')):msg('العدّ متوقف مؤقتًا','Countdown paused');
  el('pause').textContent=cancelled||!left?msg('بدء العدّ','Start countdown'):running?msg('إيقاف مؤقت','Pause'):msg('متابعة','Resume');
  el('cancel').hidden=cancelled||!left;
+ el('launch').hidden=!host.gamer;
+ if(host.gamer)el('launch').href=host.gamer;
+ el('hostNote').textContent=host.automatic?msg('التحويل إلى GamerHack مفعّل لهذا الإصدار كما في النسخة السابقة. يمكنك الدخول مباشرة أو إلغاء التحويل.','GamerHack routing is enabled for this firmware as in the previous version. Launch now or cancel.'):host.gamer?msg('يمكنك تشغيل مضيف مطابق للإصدار من الأزرار أدناه. العدّاد يفتح التشخيص فقط.','Use the launch buttons for a firmware-matched host. This countdown opens diagnostics only.'):msg('لم يُحدد مسار GamerHack لهذا الجهاز. العدّاد يفتح التشخيص فقط.','No GamerHack route was selected for this device. This countdown opens diagnostics only.');
 }
 function pause(){running=false;draw()}
+function stopLaunch(){cancelled=true;pause()}
+el('launch').onclick=stopLaunch;
 function report(open){
  el('report').hidden=!open;
  el('tools').setAttribute('aria-expanded',String(open));
@@ -107,9 +118,9 @@ el('language').onclick=function(){
  }
  this.textContent=en?'العربية':'English';inspect();draw();renderHub();showCache();oldStatus();
 };
-el('cancel').onclick=function(){cancelled=true;left=120;pause()};
+el('cancel').onclick=function(){left=120;stopLaunch()};
 el('pause').onclick=function(){if(running)return pause();if(!left||cancelled)left=120;cancelled=false;until=Date.now()+left*1000;running=true;draw()};
-setInterval(function(){if(!running)return;left=Math.max(0,Math.ceil((until-Date.now())/1000));if(!left){report(true);el('report').scrollIntoView(false)}draw()},500);
+setInterval(function(){if(!running)return;left=Math.max(0,Math.ceil((until-Date.now())/1000));if(!left){running=false;if(host.automatic&&!cancelled)location.href=host.automatic;else{report(true);el('report').scrollIntoView(false)}}draw()},500);
 el('hideReport').onclick=function(){report(false);el('tools').focus()};
 el('jumpCache').onclick=function(){openHub('offline')};
 el('tools').onclick=function(){report(el('report').hidden)};
@@ -138,6 +149,9 @@ function tile(title,description,url,linkText){
  if(url){var a=add('a',item,linkText||msg('المصدر الرسمي','Official source'));a.href=url;a.rel='noreferrer noopener'}
  return item;
 }
+function launchLink(parent,title,url){
+ if(!url)return;var a=add('a',parent,title);a.href=url;a.className='button';a.onclick=stopLaunch;
+}
 function source(i){
  var d=feed['ps'+(i+4)]||{};
  return d.version||msg('تعذر التحقق من الإصدار','Version unavailable');
@@ -155,24 +169,29 @@ function renderHub(){
   var i=tab==='PS4'?0:1;
   function project(name,type,description){
    var p=tile(name,description);
-   var badge=add('span',p,type+' · '+tab);badge.className='badge';
+   var badge=add('span',p,type+' · '+tab);badge.className='badge';return p;
   }
   var host=msg('مضيف','Host'),detail=msg('بطاقة تعريفية بالمشروع. توافقه مع جهازك غير مؤكد.','Project reference. Device compatibility has not been verified.');
   if(!i){
-   project('GamerHack',host,msg('المضيف الأساسي في النسخة السابقة من PRO.','The primary host in the original PRO catalog.'));
-   project('WebKitty',host,msg('المضيف البديل في النسخة السابقة من PRO.','The alternative host in the original PRO catalog.'));
+   var gh=project('GamerHack',host,msg('المضيف الأساسي؛ يُختار المسار بحسب إصدار PS4.','Primary host; its route is selected for the PS4 firmware.'));
+   launchLink(gh,msg('تشغيل GamerHack','Launch GamerHack'),window.SadaLaunch.options(navigator.userAgent).gamer);
+   var wk=project('WebKitty',host,msg('المضيف البديل مستضاف داخل PRO. اختر السلسلة وأداة HEN من داخله.','Alternative host bundled inside PRO. Select the chain and HEN in the host.'));
+   launchLink(wk,msg('تشغيل WebKitty','Launch WebKitty'),window.SadaLaunch.options(navigator.userAgent).webkitty);
    project('GoldHEN','HEN',detail);
   }else{
    project('etaHEN','HEN',detail);
   }
-  project('nexHEN','HEN',detail);
+  var nx=project('nexHEN','HEN',detail);
+  if(!i)launchLink(nx,msg('تشغيل nexHEN عبر WebKitty','Launch nexHEN in WebKitty'),window.SadaLaunch.options(navigator.userAgent).nexhen);
   tile(tab,tab===family?msg('إصدار الجهاز بحسب المتصفح ','Reported firmware ')+el('version').textContent:msg('تستعرض معلومات هذه العائلة. لم يتعرّف المتصفح على جهاز من هذا النوع.','Browsing this family. The browser did not report this console.'));
   tile(msg('آخر إصدار رصده الفحص','Latest version observed'),source(i),urls[i]);
   tile(msg('نسخة احتياطية','Backup'),msg('دليل PlayStation لحفظ بيانات الجهاز واستعادتها.','PlayStation guidance for backing up and restoring console data.'),aboutPS+(i?'back-up-ps5-data-USB/':'ps4-back-up-and-restore-with-external-storage/'));
  }else if(tab==='HEN'){
   tile('HEN',msg('تسمية لأدوات تشغيل تطبيقات مطوّرة من المجتمع. المضيف صفحة ويب مستقلة عن الأداة.','A term for tools for running community apps. A host is a separate web page.'));
   tile('GoldHEN · nexHEN · etaHEN',msg('أسماء مشاريع مستقلة. وجود الاسم في الدليل لا يثبت توافقه مع جهازك.','Separate project names. A listing does not establish compatibility with your device.'));
-  tile('GamerHack · WebKitty',msg('تجد بطاقتي التعريف بالمضيفين في قسم PlayStation 4.','The PlayStation 4 section lists both hosts.'));
+  var hosts=tile('GamerHack · WebKitty',msg('خيارات التشغيل المطابقة لإصدار جهاز PS4 المكتشف.','Launch options for the detected PS4 firmware.'));
+  var routes=window.SadaLaunch.options(navigator.userAgent);
+  launchLink(hosts,'GamerHack',routes.gamer);launchLink(hosts,'WebKitty',routes.webkitty);launchLink(hosts,'nexHEN',routes.nexhen);
  }else if(tab==='Homebrew'){
   tile(msg('تطبيقات المجتمع','Community apps'),msg('برامج مستقلة يطوّرها أفراد المجتمع. راجع ترخيص التطبيق ومصدره قبل استخدامه.','Independently developed software. Check its license and publisher before use.'));
   tile(msg('إدارة البيانات','Data management'),msg('للاطلاع على أدلة النسخ الاحتياطي، اختر قسم PS4 أو PS5.','For backup guides, choose PS4 or PS5.'));
@@ -282,3 +301,4 @@ function changed(){inspect();renderHub()}window.addEventListener('online',change
 renderHub();showCache();checkCache();
 if(/\/offline\.html$/.test(location.pathname)){openHub('offline');oldStatus()}else if(/\/test\.html$/.test(location.pathname))openHub('help');
 })();</script></body></html>
+
